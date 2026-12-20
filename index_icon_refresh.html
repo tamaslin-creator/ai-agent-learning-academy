@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Learning Academy</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--bg:#f4f7fb;--card:#fff;--text:#1f2937;--muted:#64748b;--line:#e5eaf1}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--navy);color:white;padding:26px 20px}header .wrap,main{max-width:1050px;margin:auto}
+h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px)}header p{margin:0;color:#dbeafe}
+main{padding:22px 16px 48px}.intro,.panel,.lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #0f172a08}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#eff6ff;border-radius:10px;padding:12px}.stat b{display:block;font-size:20px;color:var(--blue)}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:16px}.weeks button{width:100%;text-align:left;border:1px solid var(--line);background:white;padding:11px;border-radius:9px;margin:4px 0;cursor:pointer;color:var(--text)}.weeks button.active{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8;font-weight:bold}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:14px 0 6px}.tag{display:inline-block;background:#e0e7ff;color:#3730a3;padding:3px 9px;border-radius:20px;font-size:12px;margin:2px}
+button.primary{background:var(--blue);color:white;border:0;padding:10px 16px;border-radius:9px;cursor:pointer;font-size:15px}
+button:focus{outline:3px solid #bfdbfe} .muted{color:var(--muted)}.task{display:flex;gap:9px;align-items:flex-start;margin:8px 0}.task input{margin-top:6px}
+.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:#2563eb;transition:width .2s}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.weeks{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.weeks button{margin:0}.stats{grid-template-columns:1fr 1fr}}
+</style>
+
+<link rel="icon" type="image/png" sizes="192x192" href="/ai-agent-learning-academy/AI_Agent_Academy_Icon.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/ai-agent-learning-academy/AI_Agent_Academy_Icon.png?v=3">
+<meta name="apple-mobile-web-app-title" content="AI Agent Academy">
+
+</head>
+<body>
+<header><div class="wrap"><h1>AI Agent Learning Academy</h1><p>24 週循序學習｜從零開始建立 AI Agent 與 NPI Project Assistant</p></div></header>
+<main>
+<section class="intro">
+<h2>學習目標 Learning Goals</h2>
+<p>以繁體中文學習 AI Agent、Python、API、n8n、RAG，最後完成一個製造業 NPI Project Assistant。每週約 6–8 小時，先完成目前課程，再進入下一課。</p>
+<div><span class="tag">Beginner</span><span class="tag">Python</span><span class="tag">Automation</span><span class="tag">API / JSON</span><span class="tag">RAG</span><span class="tag">NPI TPM</span></div>
+<div class="stats"><div class="stat"><b>24 週</b><span>學習路線</span></div><div class="stat"><b>6–8 小時</b><span>每週建議投入</span></div><div class="stat"><b>1 個專案</b><span>NPI Project Assistant</span></div></div>
+</section>
+<div class="layout">
+<aside class="panel"><h2>課程進度 Curriculum</h2><div class="progress"><div class="bar" id="bar"></div></div><p class="muted" id="progressText">已完成 0 / 24 週</p><div class="weeks" id="weeks"></div></aside>
+<section class="lesson" id="lesson"></section>
+</div>
+<section class="panel"><h2>期末專案 Final Project</h2>
+<p><b>NPI Project Assistant</b>：協助追蹤 PCB Automation System 專案進度、風險、待辦事項與跨部門問題。</p>
+<ul><li>專案階段：DVT</li><li>目前進度：75%</li><li>目標日期：2026-12-30</li><li>進行中：Robot Integration</li><li>延遲項目：MES Integration</li></ul>
+<p class="muted">完成課程後，逐步加入資料輸入、進度摘要、風險提醒與知識庫問答功能。</p>
+</section>
+<footer>AI Agent Learning Academy · Personal learning project</footer>
+</main>
+<script>
+const courses=[
+["AI 與 Agent 入門","認識 AI、LLM、Agent 與一般聊天機器人的差異。","AI 是能依照輸入產生內容或完成任務的系統。Agent 則會依目標規劃步驟，並在需要時使用工具。","LLM = Large Language Model，大型語言模型。Agent = 代理程式。","用自己的話說明：聊天機器人與 AI Agent 有什麼不同？"],
+["Prompt 基礎","學會清楚描述任務、背景、限制與輸出格式。","好的 Prompt 通常包含角色、任務、背景資料、限制條件與輸出格式。","Prompt = 提示詞；Context = 上下文。","寫一段 Prompt，請 AI 幫你整理一份 NPI 週報。"],
+["LLM 工作原理","理解 Token、Context Window 與模型限制。","模型依據上下文預測後續文字。它可能出錯，因此重要資料要驗證。","Token = 文字處理單位；Hallucination = 幻覺。","列出兩個使用 AI 整理專案資料時需要人工確認的地方。"],
+["AI Agent 核心流程","理解目標、規劃、工具、觀察與修正。","典型流程：接收目標 → 規劃步驟 → 呼叫工具 → 讀取結果 → 回報。","Planning = 規劃；Tool Calling = 工具呼叫。","描述 Agent 如何協助追蹤一個逾期的 NPI 任務。"],
+["Python 環境與變數","認識 Python、程式檔與變數。","變數用來保存資料，例如 project_name = 'PCB Automation'。","Variable = 變數；String = 字串。","寫出一個變數，保存你的專案名稱。"],
+["Python 資料型態","認識字串、整數、小數、布林值。","str、int、float、bool 是常見基本型態。","Integer = 整數；Boolean = 布林值。","判斷 75、'DVT'、True 分別屬於哪種型態。"],
+["Python 條件判斷","使用 if / else 做簡單判斷。","例如：若進度小於 100%，就顯示尚未完成。縮排代表程式區塊。","Condition = 條件；Indentation = 縮排。","設計一個判斷：若專案進度低於 80%，顯示需關注。"],
+["Python 迴圈","使用 for 逐筆處理任務清單。","迴圈可重複處理多筆資料，例如逐一列出 NPI tasks。","Loop = 迴圈；List = 清單。","列出三個任務名稱，並說明為何適合用迴圈處理。"],
+["Python 函式","把重複工作包裝成可重複使用的函式。","使用 def 定義函式，使用 return 回傳結果。","Function = 函式；Return = 回傳。","設計一個函式名稱：calculate_progress。"],
+["Python 字典與 JSON","用 key-value 儲存專案資料。","字典可表示專案欄位；JSON 常用於系統間交換資料。","Dictionary = 字典；JSON = 資料交換格式。","列出 NPI 專案的三個 key，例如 phase、progress、due_date。"],
+["檔案與錯誤處理","讀取文字檔並理解基本錯誤訊息。","用 with open 管理檔案；try/except 可處理預期中的錯誤。","File I/O = 檔案輸入輸出；Exception = 例外。","說明讀取不存在的檔案時，為何需要錯誤處理。"],
+["Python 小專案","整合變數、清單、字典、條件與函式。","建立一份簡單任務清單，統計完成、進行中與延遲數量。","Status = 狀態；Summary = 摘要。","規劃一份包含 5 個 NPI 任務的資料表。"],
+["API 基礎","理解系統如何透過 API 交換資料。","API 定義系統可使用的請求方式與資料格式。","API = 應用程式介面；Endpoint = 端點。","舉例說明 NPI 系統可能需要取得哪三種資料。"],
+["HTTP 與 Request","認識 GET、POST 與狀態碼。","GET 常用於讀取；POST 常用於提交資料。200 通常代表成功。","Request = 請求；Response = 回應。","判斷：查詢專案進度較適合 GET 還是 POST？"],
+["JSON 實作","閱讀巢狀 JSON 並理解欄位。","JSON 常用物件與陣列組合資料，欄位名稱要一致。","Object = 物件；Array = 陣列。","設計一個 task JSON，包含名稱、負責人與狀態。"],
+["n8n 工作流程","認識節點、觸發器與流程連接。","n8n 可把多個服務串成自動化流程。先從手動觸發與資料整理開始。","Workflow = 工作流程；Trigger = 觸發器。","規劃：收到表單後，自動整理成 NPI 任務清單。"],
+["自動化通知","設計任務逾期或狀態變更通知。","流程可依條件分流，再送出通知；正式使用前要測試例外情況。","Automation = 自動化；Notification = 通知。","寫出一個 MES Integration 延遲時的通知條件。"],
+["資料庫概念","理解資料表、欄位、紀錄與關聯。","把專案、任務、負責人分開管理，避免資料重複。","Database = 資料庫；Record = 紀錄。","設計 Project 與 Task 兩張資料表的主要欄位。"],
+["RAG 入門","理解檢索增強生成的基本流程。","RAG 先從知識庫找相關資料，再讓模型根據找到的內容回答。","RAG = Retrieval-Augmented Generation。","列出 NPI Assistant 可查詢的三種內部文件。"],
+["文件知識庫","整理 SOP、FMEA、Gate Review 與會議紀錄。","文件要有版本、日期與權限；回答時應保留來源，避免混用舊版資料。","Knowledge Base = 知識庫；Citation = 引用來源。","選擇一份適合放入 NPI 知識庫的文件，說明原因。"],
+["Agent 記憶與工具","理解短期上下文、長期記憶與工具權限。","記憶只保留任務需要的資訊；工具應遵守最小權限原則。","Memory = 記憶；Permission = 權限。","列出 NPI Assistant 可以讀取、但不應自行修改的資料。"],
+["評估與安全","檢查正確性、權限、隱私與錯誤處理。","建立測試案例，確認回答有根據、資料不外洩，且高風險操作需人工核准。","Evaluation = 評估；Human-in-the-loop = 人工介入。","設計三個測試案例，檢查 Agent 是否正確回報延遲風險。"],
+["NPI Assistant 建置","整合專案資料、任務追蹤、摘要與風險提醒。","先完成最小可行版本：讀取任務資料、產生週報、標示逾期項目。","MVP = 最小可行產品；Risk = 風險。","為 PCB Automation System 寫出週報需要的五個欄位。"],
+["成果展示與改善","整理作品集、測試結果與下一階段計畫。","展示問題、設計、流程、結果與限制；清楚區分已完成與規劃中的功能。","Portfolio = 作品集；Roadmap = 路線圖。","用五句話介紹你的 NPI Project Assistant。"]
+];
+let current=0;let done=JSON.parse(localStorage.getItem("academyDone")||"[]");
+const weeks=document.getElementById("weeks"),lesson=document.getElementById("lesson");
+function renderWeeks(){weeks.innerHTML="";courses.forEach((c,i)=>{let b=document.createElement("button");b.className=(i===current?"active ":"")+(done.includes(i)?"done":"");b.textContent=(done.includes(i)?"✓ ":"")+`第 ${i+1} 週｜${c[0]}`;b.onclick=()=>{current=i;render()};weeks.appendChild(b)})}
+function render(){renderWeeks();let c=courses[current];lesson.innerHTML=`<span class="tag">Week ${current+1} / 24</span><h2>${c[0]}</h2><p>${c[1]}</p><h3>本週觀念</h3><p>${c[2]}</p><h3>English Vocabulary</h3><p>${c[3]}</p><h3>本週練習 Practice</h3><p>${c[4]}</p><div class="task"><input type="checkbox" id="finished" ${done.includes(current)?"checked":""}><label for="finished">我已完成本週學習與練習</label></div><button class="primary" id="next">${current===23?"回到第一週":"下一週"}</button><p class="muted">建議：先完成本週練習，再勾選完成。課程進度會保存在目前瀏覽器。</p>`;document.getElementById("finished").onchange=e=>{if(e.target.checked&&!done.includes(current))done.push(current);if(!e.target.checked)done=done.filter(x=>x!==current);localStorage.setItem("academyDone",JSON.stringify(done));updateProgress();renderWeeks()};document.getElementById("next").onclick=()=>{current=(current+1)%24;render()};updateProgress()}
+function updateProgress(){document.getElementById("progressText").textContent=`已完成 ${done.length} / 24 週`;document.getElementById("bar").style.width=(done.length/24*100)+"%"}
+render();
+</script>
+</body></html>
